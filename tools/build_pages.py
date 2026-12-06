@@ -440,6 +440,7 @@ def page(a):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ninetosixlab.com/apps/%(slug)s/">
 <title>%(title)s</title>
 <meta name="description" content="%(meta)s">
 <meta name="theme-color" content="#000000">
