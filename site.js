@@ -216,3 +216,51 @@
 
   bar.hidden = false;
 })();
+
+/* App stickers remain ordinary links when JavaScript is unavailable. */
+(function () {
+  const pile = document.querySelector('.sticker-pile');
+  if (!pile) return;
+  let raised = 1;
+  for (const piece of pile.querySelectorAll('.pile-piece')) {
+    let start = null;
+    let dragged = false;
+    function place(x, y) {
+      piece.style.left = Math.max(0, Math.min(pile.clientWidth - piece.offsetWidth, x)) + 'px';
+      piece.style.top = Math.max(0, Math.min(pile.clientHeight - piece.offsetHeight - 14, y)) + 'px';
+    }
+    piece.addEventListener('dragstart', e => e.preventDefault());
+    piece.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      start = { id:e.pointerId, x:e.clientX, y:e.clientY, left:piece.offsetLeft, top:piece.offsetTop };
+      dragged = false;
+      piece.setPointerCapture(e.pointerId);
+    });
+    piece.addEventListener('pointermove', e => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!dragged && Math.hypot(dx, dy) < 6) return;
+      if (!dragged) {
+        piece.classList.add('dragging');
+        piece.style.zIndex = ++raised;
+        dragged = true;
+      }
+      place(start.left + dx, start.top + dy);
+    });
+    function stop(e) {
+      if (!start || e.pointerId !== start.id) return;
+      start = null;
+      piece.classList.remove('dragging');
+    }
+    piece.addEventListener('pointerup', stop);
+    piece.addEventListener('pointercancel', stop);
+    piece.addEventListener('lostpointercapture', stop);
+    piece.addEventListener('click', e => {
+      if (dragged && e.detail !== 0) e.preventDefault();
+      dragged = false;
+    });
+    window.addEventListener('resize', () => {
+      if (piece.style.left) place(piece.offsetLeft, piece.offsetTop);
+    });
+  }
+})();
