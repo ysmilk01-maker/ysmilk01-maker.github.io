@@ -1,248 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://ninetosixlab.com/">
-<title>나인투식스랩</title>
-<meta name="description" content="일상에 작은 재미를 더하는 게임과 앱. 서비스 중인 앱은 토스와 원스토어에서 만나고, 나인투식스랩의 새로운 게임 소식도 살펴보세요.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="나인투식스랩">
-<meta property="og:description" content="작은 호기심을 게임과 앱으로 만듭니다. 토스·원스토어 서비스와 개발 중인 게임을 만나보세요.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://ysmilk01-maker.github.io/img/og.png">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=17b824dffc92">
-<!-- 첫 화면의 정적 대체 이미지는 WebGL 초기화 전에도 보인다. -->
-<link rel="preload" as="image" href="img/hero/hero-orb.webp" type="image/webp">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>나인투식스랩 · 게임과 생활 앱을 만드는 1인 스튜디오</title>
+<meta content="나인투식스랩은 리듬게임 비트웨이브, 편대 슈팅 오늘도 출격, 루미 시리즈와 생활 계산기를 만드는 1인 스튜디오입니다. 게임별 플레이 방법과 공식 다운로드 링크를 확인하세요." name="description"/>
+<meta content="#000000" name="theme-color"/>
+<meta content="나인투식스랩 · 게임과 생활 앱을 만드는 1인 스튜디오" property="og:title"/>
+<meta content="나인투식스랩은 리듬게임 비트웨이브, 편대 슈팅 오늘도 출격, 루미 시리즈와 생활 계산기를 만드는 1인 스튜디오입니다. 게임별 플레이 방법과 공식 다운로드 링크를 확인하세요." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://ysmilk01-maker.github.io/img/og.png" property="og:image"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="style.css?v=ef9be436dcc3" rel="stylesheet"/>
+<link rel="stylesheet" href="home-depth.css?v=1.3.186">
+<link as="image" href="img/shots/beatwave-6k-crazy.webp" rel="preload" type="image/webp"/>
 <noscript><style>.rise, .phone.rise { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
-
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-
 <nav class="nav">
-  <a class="mark" href="#top" aria-label="나인투식스랩 홈">
-    <img src="img/logo.png" width="501" height="78" alt="NINE TO SIX LAB">
-  </a>
-  <ul>
-    <li><a href="#apps">앱</a></li>
-    <li><a href="#way">만드는 방식</a></li>
-    <li><a href="privacy.html">개인정보</a></li>
-  </ul>
+<a aria-label="나인투식스랩 홈" class="mark" href="#top">
+<img alt="NINE TO SIX LAB" height="78" src="img/logo.png" width="501"/>
+</a>
+<ul>
+<li><a href="#apps">앱</a></li>
+<li><a href="#way">만드는 방식</a></li>
+<li><a href="privacy.html">개인정보</a></li>
+</ul>
 </nav>
-
-<!-- 첫 화면: 제목과 실제 3D 조형물이 함께 드러난다. -->
-<main id="main">
-<header class="stage hero hero--kinetic" id="top">
-  <div class="hero-atmosphere" aria-hidden="true"><span class="halo halo-a"></span><span class="halo halo-b"></span><span class="hero-grid"></span></div>
+<main id="main" data-home-polish="117">
+<header id="top" class="stage hero hero--kinetic studio-home">
+  <div aria-hidden="true" class="studio-backdrop"><img src="img/editorial/studio-glass.webp" alt="" decoding="async"></div>
   <div class="kinetic-layout">
-    <div class="kinetic-copy">
-      <p class="kinetic-kicker"><span aria-hidden="true">✳︎</span> 작은 호기심으로 만드는 새로운 즐거움</p>
-      <h1 aria-label="일상에, 작은 재미를."><span class="title-line" aria-hidden="true"><span>일상에,</span></span><span class="title-line" aria-hidden="true"><span>작은 <em>재미를.</em></span></span></h1>
-      <p class="kinetic-description">한 판의 몰입. 뜻밖의 발견.<br>당신의 일상에 새로운 즐거움을 더하는<br class="mobile-break"> 게임과 앱을 만듭니다.</p>
-      <div class="kinetic-actions">
-        <a class="kinetic-cta" href="#apps">즐거움 발견하기 <span aria-hidden="true">↗</span></a>
-        <a class="kinetic-secondary" href="#in-progress">다음 게임 미리보기 <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="kinetic-platform">토스 · 원스토어에서 만나요</p>
+<div class="kinetic-copy">
+<p class="kinetic-kicker">직접 만든 게임과 앱, 나인투식스랩</p>
+<h1 aria-label="일상에, 작은 재미를"><span aria-hidden="true" class="title-line"><span>일상에,</span></span><span aria-hidden="true" class="title-line"><span>작은 <em>재미를</em></span></span></h1>
+<p class="kinetic-description">나인투식스랩은 게임과 생활 앱을 만드는 1인 스튜디오입니다.<br/>먼저 비트웨이브 한 곡을 연주해 보세요.</p>
+<div class="kinetic-actions">
+<a class="kinetic-cta" href="#apps">앱 둘러보기 <span aria-hidden="true">↓</span></a>
+<a class="kinetic-secondary" href="apps/beatwave.html">비트웨이브 앱 보기 <span aria-hidden="true">→</span></a>
+</div>
+<p class="kinetic-platform">토스 · 원스토어 · Google Play · App Store에서 만나요</p>
+</div>
+<div class="studio-showcase">
+  <div class="bw-depth-stage" role="group" aria-label="나인투식스랩 앱 화면">
+    <div class="bw-depth-world">
+      <img class="bw-depth-game" fetchpriority="high" src="img/shots/beatwave-6k-crazy.webp" width="780" height="1688" alt="비트웨이브 6키 CRAZY 연주 중 노트가 내려오고 PERFECT 판정이 뜬 장면">
+      <img class="studio-sortie" src="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/shooter-boss-core-w664.webp" srcset="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/shooter-boss-core-w480.webp 480w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/shooter-boss-core-w664.webp 664w" sizes="(max-width: 600px) 92vw, 700px" width="664" height="1389" loading="lazy" fetchpriority="low" alt="오늘도 출격에서 편대의 집중 사격이 거대 보스의 노출된 코어에 명중하는 장면">
+      <img class="studio-lumi" loading="lazy" fetchpriority="low" src="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w731.webp" srcset="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w480.webp 480w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w731.webp 731w" sizes="(max-width: 600px) 92vw, 700px" width="731" height="1300" alt="루미의 마법 디펜스에서 마법진을 배치해 몬스터를 막는 공식 소개 화면">
     </div>
-    <div class="kinetic-art" aria-hidden="true">
-      <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
-      <div class="art-surface">
-        <img class="kinetic-poster" src="img/hero/hero-orb.webp" width="880" height="855" alt="" fetchpriority="high">
-        <canvas class="kinetic-canvas" width="800" height="800"></canvas>
-      </div>
-      <span class="art-spark spark-one">✧</span><span class="art-spark spark-two">✦</span>
-    </div>
+    <button type="button" class="bw-depth-motion" hidden>움직임 멈추기</button>
   </div>
-  <div class="kinetic-foot">
-    <a class="kinetic-down" href="#apps"><span aria-hidden="true">↓</span> 스크롤해서 발견하세요</a>
-    <button class="motion-toggle" type="button" aria-pressed="false" hidden><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">움직임 멈추기</span></button>
+  <div class="studio-shortcuts" role="group" aria-label="앱 바로가기">
+    <a href="apps/beatwave.html">비트웨이브<span aria-hidden="true">↗</span></a>
+    <a href="apps/shooter.html">오늘도 출격<span aria-hidden="true">↗</span></a>
+    <a href="apps/lumi.html">루미의 마법 디펜스<span aria-hidden="true">↗</span></a>
+  </div>
+  <a class="bw-depth-launch studio-play" href="beatwave-play/index.html">한 곡 연주하기 <small>4키 체험</small><span aria-hidden="true">→</span></a>
+</div>
   </div>
 </header>
-
 <!-- 서비스 버튼은 확인된 공식 플랫폼으로만 연결한다. 개발 중인 게임에는 실행 링크를 두지 않는다. -->
-<section class="apps" id="apps" aria-labelledby="apps-title">
-  <div class="inner">
-    <div class="apps-head">
-      <div><p class="eyebrow rise">지금 만날 수 있는 앱</p><h2 class="rise" id="apps-title">취향에 맞는 즐거움을.</h2></div>
-      <p class="section-note rise">각 앱의 공식 플랫폼에서<br>이용할 수 있습니다.</p>
-    </div>
-    <ul class="service-grid">
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--shooter); --glow:var(--shooter-glow)">
-          <a class="service-art art-shooter" href="apps/shooter.html" aria-label="오늘도 출격 소개 보기"><img class="service-screen" src="img/games/shooter.webp?v=20260920b" width="780" height="1688" alt="오늘도 출격 v0.9.7의 실제 시작 화면" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>편대 슈팅</span><span class="service-state"><i></i>원스토어 서비스 중</span></p>
-            <h3><a href="apps/shooter.html">오늘도 출격</a></h3>
-            <p class="service-desc">기체를 편성하고 적탄을 피하며 전선을 돌파합니다. 한 손으로 조종하는 편대 비행 슈팅게임입니다.</p>
-            <p class="service-meta">전체이용가 · 편대 성장 · 자동 사격</p>
-            <div class="service-actions">
-              <a class="platform-link" href="https://onesto.re/0001009423" target="_blank" rel="noopener noreferrer" aria-label="오늘도 출격 원스토어에서 보기, 새 탭">원스토어에서 보기 <span aria-hidden="true">↗</span></a>
-              <a class="detail-link" href="apps/shooter.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--sudoku); --glow:var(--sudoku-glow)">
-          <a class="service-art art-sudoku" href="apps/sudoku.html" aria-label="오늘도 무료 스도쿠 소개 보기"><img class="mascot" src="img/editorial/sudoku-mascot.webp" width="414" height="512" alt="스도쿠 보드를 든 고양이 캐릭터" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>퍼즐</span><span class="service-state"><i></i>토스 · 원스토어 서비스 중</span></p>
-            <h3><a href="apps/sudoku.html">오늘도 무료 스도쿠</a></h3>
-            <p class="service-desc">답이 하나인 퍼즐, 내 속도로 한 칸씩. 귀여운 고양이와 함께 집중하는 시간을 만나보세요.</p>
-            <p class="service-meta">오늘의 퍼즐 · 난이도 선택</p>
-            <div class="service-actions">
-              <a class="platform-link" href="intoss://daily-free-sudoku" aria-label="오늘도 무료 스도쿠 토스에서 열기">토스에서 열기 <span aria-hidden="true">↗</span></a>
-              <a class="platform-link secondary" href="https://onesto.re/0001008978" target="_blank" rel="noopener noreferrer" aria-label="오늘도 무료 스도쿠 원스토어에서 보기, 새 탭">원스토어 <span aria-hidden="true">↗</span></a>
-              <a class="detail-link" href="apps/sudoku.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--coin-info); --glow:var(--coin-info-glow)">
-          <a class="service-art art-coin-info" href="apps/coin-info.html" aria-label="매수 전 코인 정보 소개 보기"><img class="service-screen" src="img/shots/coin-info-3.webp" width="636" height="1048" alt="매수 전 코인 정보의 코인별 심리와 국내 대비 화면" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>시장 정보</span><span class="service-state"><i></i>토스 서비스 중</span></p>
-            <h3><a href="apps/coin-info.html">매수 전 코인 정보</a></h3>
-            <p class="service-desc">코인별 시세와 김치프리미엄, 롱숏 비율, 펀딩비를 한곳에서 확인합니다. 각 숫자의 뜻도 함께 설명합니다.</p>
-            <p class="service-meta">약 600종 · 김프 · 펀딩비 · 롱숏</p>
-            <div class="service-actions">
-              <a class="platform-link" href="intoss://coin-before-buy" aria-label="매수 전 코인 정보 토스에서 열기">토스에서 열기 <span aria-hidden="true">↗</span></a>
-              <a class="detail-link" href="apps/coin-info.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--coin); --glow:var(--coin-glow)">
-          <a class="service-art art-coin" href="apps/coin.html" aria-label="해외 코인 선물 챌린지 소개 보기"><img class="service-screen" src="img/shots/coin-1.webp" width="636" height="1048" alt="코인 선물 챌린지의 실제 거래 화면" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>모의 투자</span><span class="service-state"><i></i>토스 서비스 중</span></p>
-            <h3><a href="apps/coin.html">해외 코인 선물 챌린지</a></h3>
-            <p class="service-desc">실시간 코인 시세로 롱과 숏을 연습합니다. 실제 계좌 연결 없이, 가상 자금으로.</p>
-            <p class="service-meta">실시간 시세 · 가상 자금</p>
-            <div class="service-actions">
-              <a class="platform-link" href="intoss://coin-futures-sim" aria-label="해외 코인 선물 챌린지 토스에서 열기">토스에서 열기 <span aria-hidden="true">↗</span></a>
-
-              <a class="detail-link" href="apps/coin.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--krx); --glow:var(--krx-glow)">
-          <a class="service-art art-krx" href="apps/krx.html" aria-label="국내주식 롱숏 챌린지 소개 보기"><img class="service-screen" src="img/shots/krx-2.webp" width="636" height="1048" alt="국내주식 롱숏 챌린지의 실제 주문 화면" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>모의 투자</span><span class="service-state"><i></i>토스 서비스 중</span></p>
-            <h3><a href="apps/krx.html">국내주식 롱숏 챌린지</a></h3>
-            <p class="service-desc">오르는 쪽도, 내리는 쪽도. 가상 1,000만원으로 국내주식 롱과 숏을 연습합니다.</p>
-            <p class="service-meta">최근 영업일 종가 · 가상 자금</p>
-            <div class="service-actions">
-              <a class="platform-link" href="intoss://krx-sim" aria-label="국내주식 롱숏 챌린지 토스에서 열기">토스에서 열기 <span aria-hidden="true">↗</span></a>
-
-              <a class="detail-link" href="apps/krx.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-      <li class="rise">
-        <article class="service-card" style="--tint:var(--ai); --glow:var(--ai-glow)">
-          <a class="service-art art-ai" href="apps/ai.html" aria-label="내 AI 활용 점수는? 소개 보기"><img class="service-screen" src="img/shots/ai-3.webp" width="636" height="1048" alt="AI 활용 진단의 실제 결과 화면" loading="lazy" decoding="async"></a>
-          <div class="service-copy">
-            <p class="service-label"><span>자기 진단</span><span class="service-state"><i></i>토스 서비스 중</span></p>
-            <h3><a href="apps/ai.html">내 AI 활용 점수는?</a></h3>
-            <p class="service-desc">AI를 쓰긴 쓰는데, 잘 쓰고 있는 걸까요? 18개 질문으로 습관을 돌아보고 다음 할 일을 찾습니다.</p>
-            <p class="service-meta">18문항 · 여섯 영역</p>
-            <div class="service-actions">
-              <a class="platform-link" href="intoss://ai-level" aria-label="내 AI 활용 점수는? 토스에서 열기">토스에서 열기 <span aria-hidden="true">↗</span></a>
-
-              <a class="detail-link" href="apps/ai.html">소개 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </li>
-    </ul>
-    <p class="platform-help">토스 링크는 모바일의 토스 앱에서 열립니다. 원스토어 링크는 안드로이드 앱의 공식 상세 페이지로 연결됩니다.</p>
-  </div>
+<section aria-labelledby="apps-title" class="apps" id="apps">
+<div class="inner">
+<div class="apps-head">
+<div><p class="eyebrow rise">앱과 새로운 게임 소식</p><h2 class="rise" id="apps-title">취향에 맞는 즐거움</h2>
+<p class="section-note rise">서비스 중인 앱과 출시 준비 소식을 살펴보세요.</p></div>
+</div>
+<!-- 앱 종류 고르기. site.js가 개수를 세고 보여 준다. 스크립트가 없으면 숨은 채로 전체 목록만 남는다. -->
+<div aria-label="앱 종류로 보기" class="app-filter" hidden="" role="group">
+<button aria-pressed="true" data-filter="all" type="button">전체<span></span></button>
+<button aria-pressed="false" data-filter="game" type="button">게임<span></span></button>
+<button aria-pressed="false" data-filter="market" type="button">코인·주식<span></span></button>
+<button aria-pressed="false" data-filter="check" type="button">자기 진단<span></span></button>
+</div>
+<ul class="service-grid">
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="도깨비 야시장 소개 보기" class="service-art" href="apps/dokkaebi-market.html"><img alt="도깨비 야시장 실제 로비 화면" class="service-screen" decoding="async" height="1387" loading="lazy" src="img/games/dokkaebi-market.webp" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>도깨비 합성 퍼즐</span><span class="service-state">4개 플랫폼 공개</span></p>
+<h3><a href="apps/dokkaebi-market.html">도깨비 야시장</a></h3>
+<p class="service-desc">톡 떨어뜨리고, 뿅 합쳐보세요. 도깨비를 합치며 30개의 소원을 밝히고 야시장의 다섯 등불을 되살려 주세요.</p>
+<p class="service-meta">Android 2,000원 · iOS 2,200원 · 토스 무료(보상 광고)</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">토스 0.1.10 · 무한 모드 결과 카드로 점수와 내 기록 순위 공유 (2026년 12월 2일 확인)</p></details>
+<div class="service-actions"><a class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.dokkaebimarket" rel="noopener noreferrer" target="_blank">Google Play ↗</a><a class="platform-link" href="https://apps.apple.com/kr/app/id6826365737" rel="noopener noreferrer" target="_blank">App Store ↗</a><a class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001010291" rel="noopener noreferrer" target="_blank">원스토어 ↗</a><a class="platform-link" href="intoss://dokkaebi-market" rel="noopener noreferrer" target="_blank">토스 ↗</a><a class="detail-link" href="apps/dokkaebi-market.html">게임 화면과 소식 보기 <span aria-hidden="true">→</span></a></div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="야시장 한입특급 소개 보기" class="service-art" href="apps/pickup-rush.html"><img alt="야시장 한입특급 실제 시작 화면" class="service-screen" decoding="async" height="1387" loading="lazy" src="img/games/pickup-rush.webp" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>배차 퍼즐</span><span class="service-state"><i></i>Google Play · 원스토어 · 토스</span></p>
+<h3><a href="apps/pickup-rush.html">야시장 한입특급</a></h3>
+<p class="service-desc">색을 맞추고, 길을 열고. 손님과 같은 색의 버스를 보내며 20개 지역의 야시장을 여행하세요.</p>
+<p class="service-meta">200단계 · Android 다운로드 가능</p>
+<div class="service-actions">
+<a aria-label="야시장 한입특급 Google Play, 새 탭" class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.pickuprush" rel="noopener noreferrer" target="_blank">Google Play <span aria-hidden="true">↗</span></a>
+<a aria-label="야시장 한입특급 원스토어, 새 탭" class="platform-link" href="https://onesto.re/0001009591" rel="noopener noreferrer" target="_blank">원스토어 <span aria-hidden="true">↗</span></a>
+<a aria-label="야시장 한입특급 토스 앱에서 열기" class="platform-link" href="intoss://night-market-shuttle">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/pickup-rush.html">게임 화면과 소식 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--beatwave); --glow:var(--beatwave-glow)">
+<a aria-label="비트웨이브 소개 보기" class="service-art" href="apps/beatwave.html"><img alt="비트웨이브 실제 시작 화면" class="service-screen" decoding="async" height="1688" loading="lazy" src="img/games/beatwave.webp" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>리듬게임</span><span class="service-state"><i></i>Android · iPhone · 토스</span></p>
+<h3><a href="apps/beatwave.html">비트웨이브</a></h3>
+<p class="service-desc">비트를 따라, 나만의 한 판. 곡과 난이도를 고르고 음악에 맞춰 내려오는 노트를 눌러보세요.</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">한국 App Store 1.1.22 · Google Play·원스토어 1.1.27 · 토스 20261130-107 (2026년 12월 7일 확인). Android 1.1.27에서는 일부 곡의 점수 동기화 오류로 다음 곡이 시작되지 않던 문제를 고쳤습니다.</p></details>
+<div class="service-actions">
+<a aria-label="비트웨이브 Google Play, 새 탭" class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.beatwave" rel="noopener noreferrer" target="_blank">Google Play <span aria-hidden="true">↗</span></a>
+<a aria-label="비트웨이브 App Store, 새 탭" class="platform-link" href="https://apps.apple.com/kr/app/id6816281208" rel="noopener noreferrer" target="_blank">App Store <span aria-hidden="true">↗</span></a>
+<a aria-label="비트웨이브 원스토어, 새 탭" class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001009171" rel="noopener noreferrer" target="_blank">원스토어 <span aria-hidden="true">↗</span></a>
+<a aria-label="비트웨이브 토스 앱에서 열기" class="platform-link" href="intoss://beatwave">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/beatwave.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--shooter); --glow:var(--shooter-glow)">
+<a aria-label="오늘도 출격 소개 보기" class="service-art art-shooter" href="apps/shooter.html"><img alt="오늘도 출격 v0.9.7의 실제 시작 화면" class="service-screen" decoding="async" height="1688" loading="lazy" src="img/games/shooter.webp?v=20260920b" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>편대 슈팅</span><span class="service-state">4개 플랫폼 공개</span></p>
+<h3><a href="apps/shooter.html">오늘도 출격</a></h3>
+<p class="service-desc">기체를 편성하고 적탄을 피하며 전선을 돌파합니다. 새 전선과 기체 파츠를 만나보세요. 플랫폼별 공개 버전은 아래에서 확인할 수 있습니다.</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">전체이용가 · 편대 성장 · 자동 사격 · 한국 App Store 1.0.22 · Google Play·원스토어 0.10.17 · 토스 20261202-118 (2026년 12월 7일 확인). iOS 1.0.22에서는 필살기 버튼을 왼쪽 아래에서 오른쪽으로 옮기고 배경음과 효과음 크기를 따로 조절할 수 있습니다.</p></details>
+<div class="service-actions"><a class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.shooter" rel="noopener noreferrer" target="_blank">Google Play ↗</a><a class="platform-link" href="https://apps.apple.com/kr/app/id6818739466" rel="noopener noreferrer" target="_blank">App Store ↗</a><a class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001009423" rel="noopener noreferrer" target="_blank">원스토어 ↗</a><a class="platform-link" href="intoss://daily-sortie" rel="noopener noreferrer" target="_blank">토스 ↗</a><a class="detail-link" href="apps/shooter.html">소개 보기 <span aria-hidden="true">→</span></a></div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--sudoku); --glow:var(--sudoku-glow)">
+<a aria-label="오늘도 무료 스도쿠 소개 보기" class="service-art art-sudoku" href="apps/sudoku.html"><img alt="스도쿠 보드를 든 고양이 캐릭터" class="mascot" decoding="async" height="512" loading="lazy" src="img/editorial/sudoku-mascot.webp" width="414"/></a>
+<div class="service-copy">
+<p class="service-label"><span>퍼즐</span><span class="service-state"><i></i>토스 · 원스토어 서비스 중</span></p>
+<h3><a href="apps/sudoku.html">오늘도 무료 스도쿠</a></h3>
+<p class="service-desc">답이 하나인 퍼즐, 내 속도로 한 칸씩. 귀여운 고양이와 함께 집중하는 시간을 만나보세요.</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">토스 20261202-18 · 배지 12개, 고양이 방, 누적 점수 랭킹 · 2026년 12월 2일 확인</p></details>
+<div class="service-actions">
+<a aria-label="오늘도 무료 스도쿠 토스에서 열기" class="platform-link" href="intoss://daily-free-sudoku">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a aria-label="오늘도 무료 스도쿠 원스토어에서 보기, 새 탭" class="platform-link secondary" href="https://onesto.re/0001008978" rel="noopener noreferrer" target="_blank">원스토어 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/sudoku.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="market">
+<article class="service-card" style="--tint:var(--coin-info); --glow:var(--coin-info-glow)">
+<a aria-label="매수 전 코인 정보 소개 보기" class="service-art art-coin-info" href="apps/coin-info.html"><img alt="매수 전 코인 정보의 코인별 심리와 국내 대비 화면" class="service-screen" decoding="async" height="1048" loading="lazy" src="img/shots/coin-info-3.webp" width="636"/></a>
+<div class="service-copy">
+<p class="service-label"><span>시장 정보</span><span class="service-state"><i></i>토스 서비스 중</span></p>
+<h3><a href="apps/coin-info.html">매수 전 코인 정보</a></h3>
+<p class="service-desc">코인별 시세와 김치프리미엄, 롱숏 비율, 펀딩비를 한곳에서 확인합니다. 각 숫자의 뜻도 함께 설명합니다.</p>
+<p class="service-meta">약 600종 · 김프 · 펀딩비 · 롱숏</p>
+<div class="service-actions">
+<a aria-label="매수 전 코인 정보 토스에서 열기" class="platform-link" href="intoss://coin-before-buy">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/coin-info.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="market">
+<article class="service-card" style="--tint:var(--coin); --glow:var(--coin-glow)">
+<a aria-label="해외 코인 선물 챌린지 소개 보기" class="service-art art-coin" href="apps/coin.html"><img alt="코인 선물 챌린지의 실제 거래 화면" class="service-screen" decoding="async" height="1048" loading="lazy" src="img/shots/coin-1.webp" width="636"/></a>
+<div class="service-copy">
+<p class="service-label"><span>모의 투자</span><span class="service-state"><i></i>토스 서비스 중</span></p>
+<h3><a href="apps/coin.html">해외 코인 선물 챌린지</a></h3>
+<p class="service-desc">실시간 코인 시세로 롱과 숏을 연습합니다. 실제 계좌 연결 없이, 가상 자금으로.</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">토스 20261207-61 · 보상형 광고와 가상 자금 재충전 오류 수정 · 12월 7일 확인</p></details>
+<div class="service-actions">
+<a aria-label="해외 코인 선물 챌린지 토스에서 열기" class="platform-link" href="intoss://coin-futures-sim">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/coin.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="market">
+<article class="service-card" style="--tint:var(--krx); --glow:var(--krx-glow)">
+<a aria-label="국내주식 롱숏 챌린지 소개 보기" class="service-art art-krx" href="apps/krx.html"><img alt="국내주식 롱숏 챌린지의 실제 주문 화면" class="service-screen" decoding="async" height="1048" loading="lazy" src="img/shots/krx-2.webp" width="636"/></a>
+<div class="service-copy">
+<p class="service-label"><span>모의 투자</span><span class="service-state"><i></i>토스 서비스 중</span></p>
+<h3><a href="apps/krx.html">국내주식 롱숏 챌린지</a></h3>
+<p class="service-desc">오르는 쪽도, 내리는 쪽도. 가상 1,000만원으로 국내주식 롱과 숏을 연습합니다.</p>
+<p class="service-meta">최근 영업일 종가 · 가상 자금</p>
+<div class="service-actions">
+<a aria-label="국내주식 롱숏 챌린지 토스에서 열기" class="platform-link" href="intoss://krx-sim">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/krx.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="check">
+<article class="service-card" style="--tint:var(--ai); --glow:var(--ai-glow)">
+<a aria-label="내 AI 활용 점수는? 소개 보기" class="service-art art-ai" href="apps/ai.html"><img alt="AI 활용 진단의 실제 결과 화면" class="service-screen" decoding="async" height="1048" loading="lazy" src="img/shots/ai-3.webp" width="636"/></a>
+<div class="service-copy">
+<p class="service-label"><span>자기 진단</span><span class="service-state"><i></i>토스 서비스 중</span></p>
+<h3><a href="apps/ai.html">내 AI 활용 점수는?</a></h3>
+<p class="service-desc">AI를 쓰긴 쓰는데, 잘 쓰고 있는 걸까요? 18개 질문으로 습관을 돌아보고 다음 할 일을 찾습니다.</p>
+<p class="service-meta">18문항 · 여섯 영역</p>
+<div class="service-actions">
+<a aria-label="내 AI 활용 점수는? 토스에서 열기" class="platform-link" href="intoss://ai-level">토스에서 열기 <span aria-hidden="true">↗</span></a>
+<a class="detail-link" href="apps/ai.html">소개 보기 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</article>
+</li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="딱콩 알까기 소개 보기" class="service-art" href="apps/ddakkong.html"><img alt="흰 알을 당겨 검은 알을 겨누는 대국 화면" class="service-screen" decoding="async" height="1300" loading="lazy" src="img/shots/ddakkong-2.webp" width="585"/></a>
+<div class="service-copy"><p class="service-label"><span>알까기</span><span class="service-state">원스토어 공개</span></p><h3><a href="apps/ddakkong.html">딱콩 알까기</a></h3><p class="service-desc">내 알을 뒤로 당겼다 놓아 상대 알을 판 밖으로 튕겨 내세요. 도장 50곳에서 500판에 도전합니다.</p><p class="service-meta">유료 다운로드 · 1,100원</p><details class="release-details"><summary>출시 정보</summary><p class="service-meta">원스토어 2.3.0 · 2026년 12월 5일 확인</p></details><div class="service-actions"><a class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001014089" rel="noopener noreferrer" target="_blank">원스토어 ↗</a><a class="detail-link" href="apps/ddakkong.html">자세히 보기 →</a></div></div>
+</article></li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="루미 서바이벌 소개 보기" class="service-art" href="apps/lumi-survival.html"><img alt="루미 서바이벌 전투 화면" class="service-screen" decoding="async" height="1304" loading="lazy" src="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-survival-1-w600.webp" srcset="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-survival-1-w480.webp 480w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-survival-1-w600.webp 600w" sizes="(max-width: 600px) 92vw, 700px" width="600"/></a>
+<div class="service-copy"><p class="service-label"><span>생존 액션</span><span class="service-state">Android · iOS 공개</span></p><h3><a href="apps/lumi-survival.html">루미 서바이벌</a></h3><p class="service-desc">몰려오는 몬스터 사이로 루미를 움직이고, 여섯 속성의 마법을 조합해 보스를 상대하세요.</p><p class="service-meta">무료 다운로드 · 앱 내 구입</p><details class="release-details"><summary>출시 정보</summary><p class="service-meta">Google Play·원스토어·App Store 1.0.4 · 2026년 12월 8일 확인 · 모험 30구역·150단계로 확장</p></details><div class="service-actions"><a class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.lumisurvival&amp;hl=ko&amp;gl=KR" rel="noopener noreferrer" target="_blank">Google Play ↗</a><a class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001014013" rel="noopener noreferrer" target="_blank">원스토어 ↗</a><a class="platform-link" href="https://apps.apple.com/kr/app/id6834575079" rel="noopener noreferrer" target="_blank">App Store ↗</a><a class="detail-link" href="apps/lumi-survival.html">자세히 보기 →</a></div></div>
+</article></li>
+<li class="rise" data-kind="game">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="루미의 마법 디펜스 소개 보기" class="service-art" href="apps/lumi.html"><img alt="루미의 마법 디펜스 공식 소개 화면" class="service-screen" decoding="async" height="1387" loading="lazy" src="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w731.webp" srcset="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w480.webp 480w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/shots/lumi-1-w731.webp 731w" sizes="(max-width: 600px) 92vw, 700px" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>루미의 마법 디펜스</span><span class="service-state">공개 서비스</span></p>
+<h3><a href="apps/lumi.html">루미의 마법 디펜스</a></h3>
+<p class="service-desc">마법진을 놓고 합쳐 마법 탑을 지켜보세요.</p>
+<p class="service-meta">무료 · 선택형 보상 광고 · 인앱결제</p>
+<details class="release-details"><summary>업데이트 정보</summary><p class="service-meta">Google Play 1.0.6 (2026년 11월 23일 확인) · 원스토어 1.0.6 (2026년 11월 23일 확인) · App Store 1.0.6 (2026년 11월 24일 확인)</p></details>
+<div class="service-actions"><a class="platform-link" href="https://play.google.com/store/apps/details?id=com.ninetosixlab.lumidefense" rel="noopener noreferrer" target="_blank">Google Play ↗</a><a class="platform-link" href="https://m.onestore.co.kr/v2/ko-kr/app/0001011174" rel="noopener noreferrer" target="_blank">원스토어 ↗</a><a class="platform-link" href="https://apps.apple.com/kr/app/id6826587179" rel="noopener noreferrer" target="_blank">App Store ↗</a><a class="detail-link" href="apps/lumi.html">자세히 보기 →</a></div>
+</div>
+</article>
+</li><li class="rise" data-kind="check">
+<article class="service-card" style="--tint:var(--pickup-rush); --glow:var(--pickup-rush-glow)">
+<a aria-label="사주 여덟 글자 소개 보기" class="service-art" href="apps/saju.html"><img alt="사주 여덟 글자 공식 소개 화면" class="service-screen" decoding="async" height="1387" loading="lazy" src="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/saju-w1170.webp" srcset="https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/saju-w480.webp 480w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/saju-w780.webp 780w, https://ninetosixlab.com/wp-content/plugins/ntsl-site/static/img/saju-w1170.webp 1170w" sizes="(max-width: 600px) 92vw, 700px" width="780"/></a>
+<div class="service-copy">
+<p class="service-label"><span>사주 여덟 글자</span><span class="service-state">공개 서비스</span></p>
+<h3><a href="apps/saju.html">사주 여덟 글자</a></h3>
+<p class="service-desc">여덟 글자로 살펴보는 나의 사주. 토스에서 만날 수 있습니다.</p>
+<p class="service-meta">토스 미니앱 · 해석은 참고용</p>
+<div class="service-actions"><a class="platform-link" href="intoss://saju-eight" rel="noopener noreferrer" target="_blank">토스 ↗</a><a class="detail-link" href="apps/saju.html">자세히 보기 →</a></div>
+</div>
+</article>
+</li></ul>
+<p class="platform-help">토스 링크는 모바일의 토스 앱에서 열립니다. 원스토어 링크는 안드로이드 앱의 공식 상세 페이지로 연결됩니다.</p>
+<p class="platform-help"><a href="https://ninetosixlab.com/petalkeys/">보들키 iOS 1.0.8 이용 안내</a> · 자주 쓰는 답장 편집과 이모지 96개 · 한국 App Store 2026년 12월 1일 확인. 앱별 출시일은 상세 안내에 따로 표시합니다.</p><p class="platform-help"><a href="https://play.google.com/store/apps/details?id=com.ninetosixlab.plushbox" rel="noopener noreferrer" target="_blank">포근포근 인형상자 Google Play</a> · <a href="https://m.onestore.co.kr/v2/ko-kr/app/0001011553/about" rel="noopener noreferrer" target="_blank">원스토어</a> · 1.0.0 · 2,000원 · 2026년 11월 21일 확인.</p>
+</div>
 </section>
-
-<section class="apps upcoming" id="in-progress" aria-labelledby="upcoming-title">
-  <div class="inner">
-    <div class="apps-head">
-      <div><p class="eyebrow rise">다음 즐거움을 준비합니다</p><h2 class="rise" id="upcoming-title">지금 만들고 있는 게임.</h2></div>
-      <p class="section-note rise">정식 출시 소식을 기다려 주세요.</p>
-    </div>
-    <ul class="upcoming-grid">
-      <li class="rise">
-        <a class="upcoming-card beatwave-feature" href="apps/beatwave.html" aria-label="개발 중인 비트웨이브 소개 보기">
-          <img src="img/editorial/beatwave-portrait.webp" width="941" height="1672" alt="유선 이어폰을 끼고 리듬게임을 즐기는 비트웨이브 콘셉트 이미지" loading="lazy" decoding="async">
-          <div class="upcoming-copy"><span class="development-label">리듬게임 · 개발 중</span><h3>비트웨이브</h3><p>비트를 따라,<br>나만의 한 판.</p><span class="upcoming-more">게임 소개 <span aria-hidden="true">→</span></span></div>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
 <!-- 만드는 방식: 앱마다 다른 저장·시세·광고 조건을 구체적으로 설명한다. -->
-<section class="stage studio" id="way" aria-labelledby="way-title">
-  <div class="inner">
-    <div class="studio-story">
-    <div class="studio-copy">
-    <p class="eyebrow rise">나인투식스랩이 만드는 방식</p>
-    <h2 class="rise" id="way-title">작게 만들고,<br>하나씩 다듬습니다.</h2>
-    <p class="desc rise">혼자 만드는 작은 스튜디오입니다.<br>직접 써보고 싶은 것을 만들고, 쓰는 데 필요한 설명을 함께 적습니다.</p>
-    </div>
-    <img class="studio-art rise" src="img/editorial/studio-glass.webp" width="1536" height="1024" alt="파랑과 보라 유리 블록이 하나의 조형물로 모이는 이미지" loading="lazy" decoding="async">
-    </div>
-    <ul class="principles">
-      <li class="rise">
-        <h3>저장되는 곳을 분명하게</h3>
-        <p>기록이 저장되는 곳, 랭킹과 광고에 쓰이는 정보를 앱별 개인정보 안내에 구분해 적습니다.</p>
-      </li>
-      <li class="rise">
-        <h3>연습은 가상 자금으로</h3>
-        <p>코인과 주식 앱은 실제 계좌에 연결하지 않습니다. 국내주식 시세는 실시간이 아닌 최근 영업일 종가입니다.</p>
-      </li>
-      <li class="rise">
-        <h3>시작 전에 알 수 있도록</h3>
-        <p>서비스 중인 앱은 공식 플랫폼으로 연결합니다. 개발 중인 게임은 출시가 확인되면 이용 경로를 안내합니다.</p>
-      </li>
-    </ul>
-    <a class="studio-link rise" href="privacy.html">앱별 개인정보 안내 <span aria-hidden="true">→</span></a>
-  </div>
+<section aria-labelledby="way-title" class="stage studio" id="way">
+<div class="inner">
+<div class="studio-story">
+<div class="studio-copy">
+<p class="eyebrow rise">나인투식스랩이 만드는 방식</p>
+<h2 class="rise" id="way-title">작게 만들고,<br/>하나씩 다듬습니다</h2>
+<p class="desc rise">혼자 만드는 작은 스튜디오입니다.<br/>직접 써보고 싶은 것을 만들고, 쓰는 데 필요한 설명을 함께 적습니다.</p>
+</div>
+<div class="studio-film-column">
+<details><summary>실제 앱 화면 보기</summary>
+<figure class="studio-product"><div><img src="img/games/beatwave.webp" alt="비트웨이브 실제 시작 화면" loading="lazy" width="780" height="1688"><img src="img/shots/coin-info-3.webp" alt="매수 전 코인 정보 실제 화면" loading="lazy" width="636" height="1048"></div><figcaption>직접 만든 화면들 · 비트웨이브 / 매수 전 코인 정보</figcaption></figure>
+</details>
+</div>
+</div>
+<ul class="principles">
+<li class="rise">
+<h3>저장되는 곳을 분명하게</h3>
+<p>기록이 저장되는 곳, 랭킹과 광고에 쓰이는 정보를 앱별 개인정보 안내에 구분해 적습니다.</p>
+</li>
+<li class="rise">
+<h3>연습은 가상 자금으로</h3>
+<p>코인과 주식 앱은 실제 계좌에 연결하지 않습니다. 국내주식 시세는 실시간이 아닌 최근 영업일 종가입니다.</p>
+</li>
+<li class="rise">
+<h3>시작 전에 알 수 있도록</h3>
+<p>서비스 중인 앱은 공식 플랫폼으로 연결합니다. 개발 중인 게임은 출시가 확인되면 이용 경로를 안내합니다.</p>
+</li>
+</ul>
+<a class="studio-link rise" href="privacy.html">앱별 개인정보 안내 <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section aria-labelledby="calculators-title" class="devlog" id="calculators">
+<div class="inner">
+<div class="apps-head">
+<div><p class="eyebrow">생활 금융 도구</p><h2 id="calculators-title">필요한 숫자를 직접 계산해 보세요</h2></div>
+<p class="section-note">계산 결과와 함께 입력 예시,<br/>계산식과 반영하지 않는 조건을 안내합니다.</p>
+</div>
+<ul class="devlog-list">
+<li><a class="devlog-item" href="https://ninetosixlab.com/money/saving/"><span class="devlog-meta">매달 넣는 돈의 세전·세후 이자</span><span class="devlog-title">적금 이자 계산기</span></a></li>
+<li><a class="devlog-item" href="https://ninetosixlab.com/money/deposit/"><span class="devlog-meta">목돈을 맡겼을 때의 만기 금액</span><span class="devlog-title">예금 이자 계산기</span></a></li>
+<li><a class="devlog-item" href="https://ninetosixlab.com/money/loan/"><span class="devlog-meta">상환 방식에 따른 월 납입액·총이자</span><span class="devlog-title">대출 상환 계산기</span></a></li>
+</ul>
+<a class="studio-link" href="https://ninetosixlab.com/money/">계산기 모음 — 8가지 기능 보기 <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<!-- 개발 기록: 워드프레스에서는 플러그인이 두 표식 사이를 최신 글 3편으로 채운다. 깃허브 페이지에서는 전체 보기 링크만 남는다. -->
+<section aria-labelledby="devlog-title" class="devlog" id="devlog">
+<div class="inner">
+<div class="apps-head">
+<div><p class="eyebrow rise">블로그</p><h2 class="rise" id="devlog-title">새로 쓴 글</h2></div>
+<p class="section-note rise">AI와 새로운 제품 소식부터<br/>직접 만든 앱의 개발 기록까지.</p>
+</div>
+<!-- ntsl:latest-posts --><!-- /ntsl:latest-posts -->
+<a class="studio-link rise" href="https://ninetosixlab.com/blog/">블로그 전체 보기 <span aria-hidden="true">→</span></a>
+</div>
 </section>
 </main>
-
 <footer class="foot">
-  <div class="inner">
-    <img class="foot-mark" src="img/mark.png" width="141" height="78" alt="">
-    <dl class="biz">
-      <div><dt>상호</dt><dd>나인투식스랩</dd></div>
-      <div><dt>대표</dt><dd>김정민</dd></div>
-      <div><dt>사업자등록번호</dt><dd>561-23-02332</dd></div>
-      <div><dt>통신판매업 신고번호</dt><dd>2026-충남아산-0905</dd></div>
-      <div><dt>대표자 전화번호</dt><dd><a href="tel:01080063985">010-8006-3985</a></dd></div>
-    </dl>
-    <div class="foot-links">
-      <a href="privacy.html">개인정보처리방침</a>
-      <a href="#top">맨 위로</a>
-    </div>
-    <p class="copy">© 2026 나인투식스랩</p>
-  </div>
+<div class="inner">
+<img alt="" class="foot-mark" height="78" src="img/mark.png" width="141"/>
+<dl class="biz">
+<div><dt>상호</dt><dd>나인투식스랩</dd></div>
+<div><dt>대표</dt><dd>김정민</dd></div>
+<div><dt>사업자등록번호</dt><dd>561-23-02332</dd></div>
+<div><dt>통신판매업 신고번호</dt><dd>2026-충남아산-0905</dd></div>
+<div><dt>대표자 전화번호</dt><dd><a href="tel:01080063985">010-8006-3985</a></dd></div>
+</dl>
+<div class="foot-links">
+<a href="mailto:ysmilk01@gmail.com">이용 문의</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="#top">맨 위로</a>
+</div>
+<p class="copy">© 2026 나인투식스랩</p>
+</div>
 </footer>
 
-<!--
-  GSAP. 전 플러그인 무료(2025년부터, Webflow 지원). 안 실리면 site.js 가
-  IntersectionObserver 로 알아서 넘어가므로 CDN 이 막혀도 페이지는 그대로다.
--->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-<script src="site.js?v=20a21402502d"></script>
-
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script defer="" src="home-depth.js?v=1.3.186"></script>
+<script defer src="site.js?v=9a9d7a9ec671"></script>
+<script defer src="home-polish.js?v=1.3.143"></script>
 </body>
 </html>

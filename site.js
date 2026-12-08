@@ -3,7 +3,7 @@
  *
  * 본문은 GSAP 또는 IntersectionObserver 로 한 번씩 드러낸다.
  * 동작 줄이기에서는 처음부터 모두 보인다. 메인 제목은 CSS, 입체 조형물은
- * 파일 아래의 WebGL 렌더러가 맡아 CDN 로딩 여부와 관계없이 표시한다.
+ * 홈페이지 전용 hero-scene.js가 맡아 CDN 로딩 여부와 관계없이 표시한다.
  *
  * 한 번 올라온 것은 다시 감추지 않는다 — 위아래로 스크롤할 때마다 글이
  * 깜빡이면 읽는 사람이 피곤하다.
@@ -167,172 +167,52 @@
       });
     });
 
-    // 메인의 실시간 3D 연출은 아래 전용 렌더러가 맡는다.
+    // 메인의 실시간 3D 연출은 홈페이지 전용 스크립트가 맡는다.
     return function () {};
   }
 })();
 
-/* 실제 입체 메시를 WebGL로 그린다. 외부 엔진·텍스처 다운로드 없이 약 1만 삼각형.
- * 화면 밖·숨긴 탭·동작 줄이기·일시정지에서는 렌더 루프를 멈춘다.
- * WebGL 미지원/컨텍스트 손실 때는 기존 유리 이미지를 즉시 보여준다. */
+/*
+ * 메인 앱 목록 고르기.
+ *
+ * 개수는 실제 카드를 세서 적는다 — 카드를 더하거나 빼도 숫자를 따로 고칠 일이 없다.
+ * 스크립트가 없으면 버튼 묶음은 숨은 채로 남고 전체 목록이 그대로 보인다.
+ * 고른 뒤 보이는 카드는 등장 연출을 기다리지 않고 바로 드러낸다.
+ */
 (function () {
-  'use strict';
-  var hero = document.querySelector('.hero--kinetic');
-  if (!hero) return;
-  var art = hero.querySelector('.kinetic-art');
-  var canvas = hero.querySelector('canvas');
-  var toggle = hero.querySelector('.motion-toggle');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var fine = matchMedia('(hover: hover) and (pointer: fine)');
-  var paused = false, inView = true, lost = false, frame = 0, last = 0, clock = 0;
-  var targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
-  var velocityX = 0, velocityY = 0;
-  var gl, program, uniforms = {}, meshes = [];
-  toggle.hidden = reduce.matches;
+  var bar = document.querySelector('.app-filter');
+  var grid = document.querySelector('.service-grid');
+  if (!bar || !grid) return;
+  var items = grid.querySelectorAll('li[data-kind]');
+  var buttons = bar.querySelectorAll('button[data-filter]');
+  if (!items.length || !buttons.length) return;
 
-  function syncMotion() {
-    var stopped = paused || reduce.matches;
-    hero.classList.toggle('is-paused', stopped);
-    hero.classList.toggle('is-offscreen', !inView || document.hidden);
-    toggle.hidden = reduce.matches;
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.querySelector('.motion-label').textContent = paused ? '움직임 재생하기' : '움직임 멈추기';
-    toggle.querySelector('.motion-icon').textContent = paused ? '▷' : 'Ⅱ';
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0; last = 0;
-    if (gl && !lost) {
-      draw();
-      if (!stopped && inView && !document.hidden) frame = requestAnimationFrame(tick);
-    }
+  function match(li, kind) {
+    return kind === 'all' || li.getAttribute('data-kind') === kind;
   }
-  toggle.addEventListener('click', function () { paused = !paused; syncMotion(); });
-  reduce.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
-    inView = entries[0].isIntersecting; syncMotion();
-  }, { threshold: 0 }).observe(hero);
-  hero.addEventListener('pointermove', function (event) {
-    if (!fine.matches || reduce.matches || paused || event.pointerType === 'touch') return;
-    var rect = hero.getBoundingClientRect();
-    targetX = (event.clientX - rect.left) / rect.width - .5;
-    targetY = (event.clientY - rect.top) / rect.height - .5;
-  }, { passive: true });
-  hero.addEventListener('pointerleave', function () { targetX = targetY = 0; });
 
-  var vertex = [
-    'attribute vec3 aPosition; attribute vec3 aNormal;',
-    'uniform vec2 uTilt; uniform float uAngle; uniform float uAspect; uniform float uScale; uniform vec3 uOffset;',
-    'varying vec3 vNormal; varying vec3 vPosition;',
-    'vec3 rx(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}',
-    'vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}',
-    'vec3 rz(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}',
-    'vec3 turn(vec3 p){return rz(ry(rx(p,.62+uTilt.y),uAngle+uTilt.x),-.24);}',
-    'void main(){vec3 p=turn(aPosition*uScale)+uOffset;vPosition=p;vNormal=turn(aNormal);',
-    'float z=7.0-p.z;float f=2.75*min(1.0,uAspect);gl_Position=vec4(p.x*f/uAspect,p.y*f,1.002*z-.2002,z);}'
-  ].join('\n');
-  var fragment = [
-    'precision highp float; varying vec3 vNormal; varying vec3 vPosition;',
-    'vec3 environment(vec3 r){',
-    'float panel=exp(-pow((r.x+r.y*.23-.23)/.13,2.0))*smoothstep(-.45,.1,r.y);',
-    'float rim=exp(-pow((r.y-r.x*.54+.14)/.045,2.0));',
-    'float wide=pow(max(0.0,dot(r,normalize(vec3(-.6,.8,.5)))),12.0);',
-    'return vec3(.006,.009,.027)+vec3(.8,.87,1.0)*panel*3.8+vec3(.24,.18,1.0)*rim*.8+vec3(.45,.55,1.0)*wide*.9;',
-    '}',
-    'void main(){vec3 n=normalize(vNormal);vec3 v=normalize(vec3(0.,0.,7.)-vPosition);',
-    'float facing=max(dot(n,v),0.0);float fresnel=pow(1.0-facing,3.0);',
-    'vec3 reflected=reflect(-v,n);vec3 refracted=refract(-v,n,1.0/1.46);',
-    'float tint=clamp(.48+vPosition.y*.18+vPosition.x*.12,0.0,1.0);',
-    'vec3 blue=vec3(.009,.025,.36);vec3 violet=vec3(.075,.008,.30);',
-    'vec3 color=mix(violet,blue,tint);',
-    'float diffuse=max(dot(n,normalize(vec3(-.7,.9,1.6))),0.0);',
-    'color*=.24+diffuse*.72;',
-    'color+=environment(reflected)*(.44+.72*fresnel);',
-    'color+=environment(refracted)*vec3(.11,.10,.25)*.42;',
-    'color+=vec3(.028,.05,.25)*pow(1.0-facing,1.7);',
-    'color=color/(color+vec3(1.0));color=pow(color,vec3(.4545));',
-    'gl_FragColor=vec4(color,1.0);}'
-  ].join('\n');
+  Array.prototype.forEach.call(buttons, function (button) {
+    var kind = button.getAttribute('data-filter');
+    var count = 0;
+    Array.prototype.forEach.call(items, function (li) { if (match(li, kind)) count++; });
+    var label = button.querySelector('span');
+    if (label) label.textContent = count;
+    if (!count) button.hidden = true;
 
-  function shader(type, source) {
-    var s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); throw new Error('shader unavailable'); }
-    return s;
-  }
-  function normal(a) { var l = Math.hypot(a[0],a[1],a[2]) || 1; return a.map(function (v) { return v/l; }); }
-  function cross(a,b) { return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
-  function point(t) { var r = 1.29 + .42*Math.cos(3*t); return [r*Math.cos(2*t),r*Math.sin(2*t),.59*Math.sin(3*t)]; }
-  function makeMesh(sphere) {
-    var positions=[], normals=[], indices=[];
-    var steps=sphere?32:192, sides=sphere?20:28;
-    for (var i=0;i<=steps;i++) {
-      var t=i/steps*Math.PI*2;
-      var p=point(t), p1=point(t+.001), p0=point(t-.001);
-      var tangent=normal(p1.map(function(v,k){return v-p0[k];}));
-      var radial=normal(cross(tangent,[0,0,1])); var binormal=normal(cross(radial,tangent));
-      for (var j=0;j<=sides;j++) {
-        var a=j/sides*Math.PI*2, n, pos;
-        if (sphere) { var b=j/sides*Math.PI; n=[Math.cos(t)*Math.sin(b),Math.cos(b),Math.sin(t)*Math.sin(b)]; pos=n; }
-        else { n=radial.map(function(v,k){return v*Math.cos(a)+binormal[k]*Math.sin(a);}); var radius=.325*(1+.08*Math.cos(3*t)); pos=p.map(function(v,k){return v+n[k]*radius;}); }
-        positions.push.apply(positions,pos); normals.push.apply(normals,n);
-        if (i<steps && j<sides) { var k=i*(sides+1)+j; indices.push(k,k+sides+1,k+1,k+1,k+sides+1,k+sides+2); }
-      }
-    }
-    function buffer(type, data) { var b=gl.createBuffer();gl.bindBuffer(type,b);gl.bufferData(type,data,gl.STATIC_DRAW);return b; }
-    return {position:buffer(gl.ARRAY_BUFFER,new Float32Array(positions)),normal:buffer(gl.ARRAY_BUFFER,new Float32Array(normals)),index:buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices)),count:indices.length};
-  }
-  function resize() {
-    if (!gl || lost) return;
-    var r=canvas.getBoundingClientRect(); var dpr=Math.min(devicePixelRatio || 1,innerWidth<700?1.35:1.7);
-    var size=Math.min(1300,Math.max(1,Math.round(r.width*dpr)));
-    var h=Math.max(1,Math.round(size*r.height/(r.width||1)));
-    if(canvas.width!==size || canvas.height!==h){canvas.width=size;canvas.height=h;}
-    gl.viewport(0,0,canvas.width,canvas.height); draw();
-  }
-  function renderMesh(mesh,scale,x,y,z,angle) {
-    var p=gl.getAttribLocation(program,'aPosition'),n=gl.getAttribLocation(program,'aNormal');
-    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.position);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,0,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.normal);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,3,gl.FLOAT,false,0,0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.index);
-    gl.uniform1f(uniforms.uScale,scale);gl.uniform3f(uniforms.uOffset,x,y,z);gl.uniform1f(uniforms.uAngle,angle);
-    gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
-  }
-  function draw() {
-    if(!gl || lost || !program || !meshes.length) return;
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
-    gl.uniform1f(uniforms.uAspect,canvas.width/canvas.height);
-    gl.uniform2f(uniforms.uTilt,pointerX*.4,pointerY*.32);
-    var angle=-.36+clock*.105;
-    renderMesh(meshes[0],1,0,Math.sin(clock*.4)*.055,0,angle);
-    renderMesh(meshes[1],.14,-1.64,-1.45+Math.sin(clock*.7)*.1,.3,angle);
-    renderMesh(meshes[1],.085,1.30,1.69+Math.cos(clock*.5)*.06,-.2,angle);
-  }
-  function tick(now) {
-    frame=0;
-    var dt=last?Math.min((now-last)/1000,.033):.016;last=now;clock+=dt;
-    // 질량 1, 강성 100, 감쇠 10. 방향을 바꿀 때에도 현재 속도를 이어간다.
-    velocityX+=(100*(targetX-pointerX)-10*velocityX)*dt; pointerX+=velocityX*dt;
-    velocityY+=(100*(targetY-pointerY)-10*velocityY)*dt; pointerY+=velocityY*dt;
-    draw();
-    if(!paused && !reduce.matches && inView && !document.hidden && !lost) frame=requestAnimationFrame(tick);
-  }
-  function fallback() { lost=true;art.dataset.renderer='poster';if(frame)cancelAnimationFrame(frame);frame=0; }
-  function init() {
-    try {
-      gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power',premultipliedAlpha:false});
-      if(!gl) return;
-      lost=false;
-      var vs=shader(gl.VERTEX_SHADER,vertex),fs=shader(gl.FRAGMENT_SHADER,fragment);
-      program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
-      gl.deleteShader(vs);gl.deleteShader(fs);
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error('program unavailable');
-      ['uTilt','uAngle','uAspect','uScale','uOffset'].forEach(function(n){uniforms[n]=gl.getUniformLocation(program,n);});
-      meshes=[makeMesh(false),makeMesh(true)];gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
-      resize();art.dataset.renderer='webgl';syncMotion();
-    } catch(e) { fallback(); }
-  }
-  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();fallback();});
-  canvas.addEventListener('webglcontextrestored',init);
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener('resize',resize,{passive:true});
-  init();syncMotion();
+    button.addEventListener('click', function () {
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(items, function (li) {
+        var show = match(li, kind);
+        li.hidden = !show;
+        if (!show) return;
+        li.classList.add('in');
+        if (window.gsap) window.gsap.set(li, { opacity: 1, y: 0, scale: 1 });
+      });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  });
+
+  bar.hidden = false;
 })();
